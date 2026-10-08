@@ -1,10 +1,10 @@
-# Antigravity CLI Statusline
+# Antigravity Statusline
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Python 3.8+](https://img.shields.io/badge/Python-3.8%2B-blue.svg)](https://www.python.org/)
 [![Antigravity CLI](https://img.shields.io/badge/Antigravity-CLI-9cf.svg)](https://antigravity.google)
 
-A clean, responsive, zero-external-dependencies statusline script for **Google Antigravity CLI** (`agy`).
+A clean, responsive, zero-external-dependencies statusline for **Google Antigravity CLI** (`agy`), with a native Codex footer preset.
 
 It provides real-time visibility into quota consumption, model reasoning state, context window usage, Git repository status, current working directory, and RTK optimization stats.
 
@@ -51,6 +51,14 @@ cd antigravity-statusline
 ./install.sh
 ```
 
+For Codex CLI, configure its built-in footer to show run state, model and reasoning, context use, 5-hour and weekly limits, Git branch, current directory, and session tokens:
+
+```bash
+./install.sh --codex
+```
+
+To configure both clients, run `./install.sh --both`. Codex currently supports a fixed set of built-in footer segments rather than an external statusline command, so its footer uses Codex's native rendering and does not show Antigravity quota data or the custom RTK savings badge. Run `/statusline` in Codex to reorder or change the selected items. See the [Codex configuration reference](https://developers.openai.com/codex/config-reference/) for `tui.status_line`.
+
 ### Option 2: Manual Installation
 
 1. Copy `statusline.py` into your Antigravity CLI directory:
@@ -83,6 +91,8 @@ Antigravity CLI passes session state and telemetry to the command specified in `
 `statusline.py` parses this payload (containing `quota`, `context_window`, `model`, `agent_state`, and `terminal_width`), formats it using standard ANSI escape codes, and prints a single formatted line to standard output (`stdout`).
 
 Zero external Python packages are required (uses only Python standard library: `json`, `os`, `re`, `shutil`, `sqlite3`, `subprocess`, `sys`).
+
+The Codex installer updates `tui.status_line` in `~/.codex/config.toml` (or `$CODEX_HOME/config.toml`) while preserving other settings. Codex renders those selected segments itself; it does not invoke `statusline.py`.
 
 ---
 
