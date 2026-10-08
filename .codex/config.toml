@@ -1,3 +1,6 @@
 [tui]
 status_line = ["run-state", "model-with-reasoning", "context-used", "five-hour-limit", "weekly-limit", "git-branch", "current-dir", "used-tokens"]
 status_line_use_colors = true
+
+[sandbox_workspace_write]
+writable_roots = ["/home/sebas/.local/share/rtk"]
