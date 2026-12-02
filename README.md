@@ -57,7 +57,7 @@ For Codex CLI, configure its built-in footer to show run state, model and reason
 ./install.sh --codex
 ```
 
-To configure both clients, run `./install.sh --both`. Codex currently supports a fixed set of built-in footer segments rather than an external statusline command, so its footer uses Codex's native rendering and does not show Antigravity quota data or the custom RTK savings badge. Run `/statusline` in Codex to reorder or change the selected items. See the [Codex configuration reference](https://developers.openai.com/codex/config-reference/) for `tui.status_line`.
+To configure both clients, run `./install.sh --both`. Codex currently supports a fixed set of built-in footer segments rather than an external statusline command, so its footer uses Codex's native rendering and does not show Antigravity quota data or the custom RTK savings badge. `--codex` also registers `codex_statusline.py` as an MCP statusline provider (enable *Custom status line* in `/experimental`, then choose **SQX statusline** in `/statusline`); it adds the git worktree, branch, context bar and limits. Run `/statusline` in Codex to reorder or change the selected items. See the [Codex configuration reference](https://developers.openai.com/codex/config-reference/) for `tui.status_line`.
 
 ### Option 2: Manual Installation
 

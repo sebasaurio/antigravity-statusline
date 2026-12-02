@@ -59,7 +59,8 @@ PY
 case "${MODE}" in
     --codex)
         install_codex
-        echo "Restart Codex or run /statusline to adjust the built-in footer items."
+        codex mcp add sqx-statusline -- python3 -u "${DIR}/codex_statusline.py" || true
+        echo "Enable 'Custom status line' in /experimental, restart Codex, then pick 'SQX statusline' in /statusline (shows worktree, branch, context and limits)."
         exit 0
         ;;
     --both)
