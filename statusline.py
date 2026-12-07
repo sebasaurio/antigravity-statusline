@@ -121,6 +121,14 @@ def get_color_for_pct(pct):
         return '\033[93m'
     return '\033[91m'
 
+def get_account_email():
+    path = os.path.expanduser('~/.gemini/antigravity-cli/antigravity-oauth-token')
+    try:
+        with open(path, encoding='utf-8') as f:
+            return str(json.load(f).get('id_token_email') or '')
+    except Exception:
+        return ''
+
 def main():
     raw = sys.stdin.read()
     data = {}
@@ -234,6 +242,9 @@ def main():
             col_wk = get_color_for_pct(pct_wk)
             quota_wk_str = f'[90mWk:[0m {col_wk}{pct_wk:.0f}%[0m'
 
+    email = get_account_email()
+    email_str = f'\033[90m✉ {email}\033[0m' if email else ''
+
     rtk_stat = get_rtk_stats()
     rtk_str = f'[32m🛡 RTK: {rtk_stat}[0m' if rtk_stat else ''
 
@@ -255,6 +266,7 @@ def main():
         quota_wk_str,
         git_str,
         dir_str,
+        email_str,
         rtk_str
     ]
 
@@ -262,7 +274,10 @@ def main():
     sep = ' [90m┃[0m '
 
     while items and len(strip_ansi(sep.join(items))) > term_cols:
-        if rtk_str and rtk_str in items:
+        if email_str and email_str in items:
+            items.remove(email_str)
+            email_str = ''
+        elif rtk_str and rtk_str in items:
             items.remove(rtk_str)
             rtk_str = ''
         elif quota_wk_str and quota_wk_str in items:

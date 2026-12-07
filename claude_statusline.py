@@ -86,6 +86,20 @@ def get_workspace_repo_branches(cwd):
     return ''
 
 
+def get_account_email():
+    base = os.environ.get('CLAUDE_CONFIG_DIR')
+    paths = [Path(base) / '.claude.json'] if base else []
+    paths.append(Path.home() / '.claude.json')
+    for path in paths:
+        try:
+            email = json.loads(path.read_text()).get('oauthAccount', {}).get('emailAddress')
+        except Exception:
+            continue
+        if email:
+            return str(email)
+    return ''
+
+
 def get_rtk_stats():
     db_path = os.path.expanduser('~/.local/share/rtk/history.db')
     if not os.path.exists(db_path):
@@ -215,6 +229,7 @@ def main():
     top = {
         'model': f'\033[1;97m🤖 {model_name}{RST}' + (f' {DIM}· {effort}{RST}' if effort else ''),
         'loc': loc, 'git': git_str, 'repos': workspace_branches,
+        'email': f'{DIM}✉ {get_account_email()}{RST}' if get_account_email() else '',
     }
     bottom = {
         'ctx': f'{ctx_str}', 'q5': q5, 'qwk': qwk, 'cost': cost_str, 'rtk': rtk_str,
@@ -228,7 +243,7 @@ def main():
             items[key] = ''
         return sep.join(v for v in items.values() if v)
 
-    print(fit(top, ['repos', 'git']))
+    print(fit(top, ['email', 'repos', 'git']))
     print(fit(bottom, ['rtk', 'cost', 'qwk', 'q5']))
 
 
