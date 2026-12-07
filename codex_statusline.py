@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+import base64
 import json
 import os
 import subprocess
@@ -33,6 +34,17 @@ def git_info(cwd):
     if len(paths) >= 3 and os.path.realpath(paths[0]) != os.path.realpath(paths[1]):
         worktree = os.path.basename(paths[2].rstrip("/"))
     return branch, len(lines) > 1, worktree
+
+
+def account_email():
+    path = os.path.join(os.environ.get("CODEX_HOME") or os.path.expanduser("~/.codex"), "auth.json")
+    try:
+        with open(path, encoding="utf-8") as f:
+            payload = json.load(f)["tokens"]["id_token"].split(".")[1]
+        claims = json.loads(base64.urlsafe_b64decode(payload + "=" * (-len(payload) % 4)))
+        return str(claims.get("email") or "")
+    except (OSError, KeyError, IndexError, ValueError, TypeError, AttributeError):
+        return ""
 
 
 def bar(pct, width=10):
@@ -87,6 +99,9 @@ def render(state):
     limits = state.get("account", {}).get("rate_limits") or []
     if limits:
         parts.extend(s for s in (limit_seg("⚡ 5h", limits[0].get("primary_limit")), limit_seg("Wk", limits[0].get("secondary_limit"))) if s)
+    email = account_email()
+    if email:
+        parts.append(seg(f"✉ {email}", "status-path"))
     return {"type": "row", "props": {"gap": 2, "wrap": "wrap"}, "children": parts}
 
 
