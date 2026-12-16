@@ -35,7 +35,7 @@ It provides real-time visibility into quota consumption, model reasoning state, 
 - **📁 Directory Display**:
   - Current workspace or folder name.
 - **🛡 RTK Token Savings**:
-  - Reads local `history.db` from [RTK](https://github.com/sebasaurio/rtk) if available, displaying total saved tokens and percentage reduction.
+  - Reads local `history.db` from RTK if available, displaying total saved tokens and percentage reduction.
 - **📐 Responsive Terminal Auto-Trimming**:
   - Automatically adapts to terminal width (`terminal_width`). On narrower windows, it gracefully drops lower-priority badges to prevent ugly line wrapping while keeping the core agent status and quota visible.
 
